@@ -1,33 +1,33 @@
-"use client"
+"use client";
 
-import { useRef, useEffect, useState } from "react"
+import { useRef, useEffect, useState } from "react";
 
-import { Header } from "./header"
-import { ChatInput } from "./chat-input"
-import { ChatMessages } from "./chat-messages"
+import { Header } from "./header";
+import { ChatInput } from "./chat-input";
+import { ChatMessages } from "./chat-messages";
 
 export interface Message {
-  id: string
-  role: "user" | "assistant"
-  content: string
+  id: string;
+  role: "user" | "assistant";
+  content: string;
 }
 
 export function ChatInterface() {
-  const messagesEndRef = useRef<HTMLDivElement>(null)
-  const [messages, setMessages] = useState<Message[]>([])
-  const [isLoading, setIsLoading] = useState(false)
+  const messagesEndRef = useRef<HTMLDivElement>(null);
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [isLoading, setIsLoading] = useState(false);
 
   const handleSendMessage = async (content: string) => {
-    if (!content || content.trim() === "") return
-    
+    if (!content || content.trim() === "") return;
+
     const userMessage: Message = {
       id: crypto.randomUUID(),
       role: "user",
       content: content.trim(),
-    }
-    
-    setMessages(prev => [...prev, userMessage])
-    setIsLoading(true)
+    };
+
+    setMessages((prev) => [...prev, userMessage]);
+    setIsLoading(true);
 
     try {
       const response = await fetch("/api/chat", {
@@ -35,55 +35,59 @@ export function ChatInterface() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           messages: [
-            ...messages.map(m => ({
+            ...messages.map((m) => ({
               role: m.role,
-              parts: [{ type: "text", text: m.content }]
+              parts: [{ type: "text", text: m.content }],
             })),
             {
               role: "user",
-              parts: [{ type: "text", text: content.trim() }]
-            }
-          ]
+              parts: [{ type: "text", text: content.trim() }],
+            },
+          ],
         }),
-      })
+      });
+
+      const data = await response.json();
 
       if (!response.ok) {
-        throw new Error("Failed to send message")
+        // Handle authentication and other API errors
+        const errorMessage = data.error || "Failed to send message";
+        throw new Error(errorMessage);
       }
 
-      const data = await response.json()
-      
       // تحويل الرد من API format إلى Message format
       const allMessages: Message[] = data.map((msg: any) => ({
         id: msg.id,
         role: msg.role,
         content: msg.parts.map((p: any) => p.text).join(""),
-      }))
+      }));
 
-      setMessages(allMessages)
-    } catch (error) {
-      console.error("Error sending message:", error)
-      
-      // إضافة رسالة خطأ
-      setMessages(prev => [
+      setMessages(allMessages);
+    } catch (error: any) {
+      console.error("Error sending message:", error);
+
+      // إضافة رسالة خطأ مع التفاصيل
+      const errorMessage =
+        error.message || "Sorry, I encountered an error. Please try again.";
+      setMessages((prev) => [
         ...prev,
         {
           id: crypto.randomUUID(),
           role: "assistant",
-          content: "Sorry, I encountered an error. Please try again.",
+          content: errorMessage,
         },
-      ])
+      ]);
     } finally {
-      setIsLoading(false)
+      setIsLoading(false);
     }
-  }
+  };
 
-  const hasMessages = messages.length > 0
+  const hasMessages = messages.length > 0;
 
   // Scroll to bottom when new messages arrive
   useEffect(() => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" })
-  }, [messages])
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [messages]);
 
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -122,5 +126,5 @@ export function ChatInterface() {
         </footer>
       )}
     </div>
-  )
+  );
 }
