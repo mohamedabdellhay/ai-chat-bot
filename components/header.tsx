@@ -3,8 +3,16 @@
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
-import { ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown, HelpCircle, FileText } from "lucide-react";
 import LoginModal from "./LoginModal";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { DocumentManager } from "./document-manager";
 
 export function Header() {
   const router = useRouter();
@@ -49,12 +57,31 @@ export function Header() {
 
         <div className="flex items-center gap-2">
           {isAuthenticated ? (
-            <Button
-              className="rounded-full bg-foreground px-4 text-sm font-medium text-background hover:bg-foreground/90"
-              onClick={handleLogout}
-            >
-              Log out
-            </Button>
+            <>
+              <Dialog>
+                <DialogTrigger asChild>
+                  <Button
+                    variant="outline"
+                    className="rounded-full border-border px-4 text-sm font-medium bg-transparent gap-2"
+                  >
+                    <FileText className="size-4" />
+                    Documents
+                  </Button>
+                </DialogTrigger>
+                <DialogContent className="max-w-2xl max-h-[80vh] overflow-y-auto">
+                  <DialogHeader>
+                    <DialogTitle>Uploaded Documents</DialogTitle>
+                  </DialogHeader>
+                  <DocumentManager />
+                </DialogContent>
+              </Dialog>
+              <Button
+                className="rounded-full bg-foreground px-4 text-sm font-medium text-background hover:bg-foreground/90"
+                onClick={handleLogout}
+              >
+                Log out
+              </Button>
+            </>
           ) : (
             <>
               <Button

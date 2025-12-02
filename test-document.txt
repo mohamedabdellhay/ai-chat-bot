@@ -1,0 +1,85 @@
+Test Document for RAG Chat System
+===================================
+
+Company Information
+-------------------
+Company Name: TechVision Solutions
+Founded: 2020
+Location: Cairo, Egypt
+Industry: Software Development and AI Solutions
+
+Products and Services
+---------------------
+1. AI Chatbot Platform
+   - Natural language processing
+   - Multi-language support
+   - Custom integrations
+   - Price: Starting at $299/month
+
+2. Data Analytics Dashboard
+   - Real-time analytics
+   - Custom reports
+   - Data visualization
+   - Price: Starting at $499/month
+
+3. Mobile App Development
+   - iOS and Android
+   - Cross-platform solutions
+   - UI/UX design included
+   - Price: Starting at $5,000 per project
+
+Team Information
+----------------
+CEO: Ahmed Hassan
+CTO: Sara Mohamed
+Head of AI: Omar Khaled
+Total Employees: 45
+
+Contact Information
+-------------------
+Email: info@techvision.eg
+Phone: +20 2 1234 5678
+Address: 123 Tahrir Street, Cairo, Egypt
+Website: www.techvision.eg
+
+Working Hours
+-------------
+Sunday - Thursday: 9:00 AM - 6:00 PM
+Friday - Saturday: Closed
+
+Support
+-------
+24/7 Technical Support Available
+Response Time: Within 2 hours
+Support Email: support@techvision.eg
+Support Phone: +20 2 8765 4321
+
+Frequently Asked Questions
+---------------------------
+Q: Do you offer free trials?
+A: Yes, we offer a 14-day free trial for all our products.
+
+Q: What payment methods do you accept?
+A: We accept credit cards, bank transfers, and PayPal.
+
+Q: Do you provide training?
+A: Yes, we provide comprehensive training for all our products.
+
+Q: What is your refund policy?
+A: We offer a 30-day money-back guarantee.
+
+Recent Projects
+---------------
+- E-commerce platform for RetailCo (2024)
+- Healthcare management system for MediCare (2023)
+- Educational app for EduTech Academy (2023)
+- Banking chatbot for National Bank (2022)
+
+Certifications
+--------------
+- ISO 9001:2015 Certified
+- Microsoft Gold Partner
+- AWS Advanced Technology Partner
+- Google Cloud Partner
+
+This is a test document to demonstrate the RAG (Retrieval-Augmented Generation) capabilities of the chat system. You can ask questions about TechVision Solutions and the chatbot should be able to answer based on this document's content.
